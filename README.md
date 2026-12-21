@@ -1,3 +1,16 @@
+# 工业设备智能运维管理平台
+
+> 本项目基于 FastAPI Full Stack Template 二次开发，当前公开默认分支提供设备生命周期核心代码、测试、完整项目报告归档和本地演示数据。
+>
+> - [项目报告与本地演示访问入口](DEMO_ACCESS.md)
+> - [全量项目报告目录](项目报告/REPORT_CATALOG.md)
+> - [项目总览与计划](项目报告/项目总览与计划/项目总览与计划.md)
+> - [汽车相关产业演示数据](demo-data/README.md)
+>
+> 当前没有在线部署地址；演示方式为 GitHub 浏览和本地运行。
+
+---
+
 # Full Stack FastAPI Template
 
 [![Test Docker Compose](../../actions/workflows/test-docker-compose.yml/badge.svg)](../../actions/workflows/test-docker-compose.yml)

@@ -1,0 +1,310 @@
+{
+  "schema_version": "1.0",
+  "dataset_id": "automotive-industry-demo-devices-2026-12-21",
+  "title": "汽车相关产业设备生命周期演示数据",
+  "purpose": "demo-only",
+  "generated_at": "2026-12-21",
+  "source": {
+    "method": "self-generated",
+    "network_research_used": false,
+    "external_data_sources": [],
+    "statement": "全部设备编号、名称、型号、制造商、地点和日期均为自行生成的合成信息，不引用真实企业、真实设备、真实人员或生产数据。"
+  },
+  "disclaimer": "仅用于本地功能演示、测试和截图，不得作为真实设备台账或生产决策依据。",
+  "import_notes": {
+    "category_keys": "先在设备分类接口创建 categories，并将返回的分类 UUID 映射到 category_keys。",
+    "device_fields": [
+      "device_code",
+      "name",
+      "model",
+      "manufacturer",
+      "location",
+      "purchase_date",
+      "commissioned_at",
+      "notes",
+      "category_ids"
+    ],
+    "status_policy": "创建设备时使用默认状态 idle。desired_status 和 transition_plan 仅用于演示脚本或人工操作，不是 DeviceCreate 请求字段。",
+    "idempotency_policy": "执行每条状态转换时应生成唯一 idempotency_key，并按当前 expected_version 提交。"
+  },
+  "categories": [
+    {
+      "key": "stamping",
+      "name": "汽车冲压设备",
+      "description": "演示汽车车身冲压和落料设备"
+    },
+    {
+      "key": "welding",
+      "name": "汽车焊装设备",
+      "description": "演示白车身点焊、搬运和连接设备"
+    },
+    {
+      "key": "paint",
+      "name": "汽车涂装设备",
+      "description": "演示喷涂、烘干和涂装环境设备"
+    },
+    {
+      "key": "assembly",
+      "name": "汽车总装设备",
+      "description": "演示总装、拧紧和装配辅助设备"
+    },
+    {
+      "key": "powertrain",
+      "name": "动力总成设备",
+      "description": "演示发动机、变速器和动力电池相关设备"
+    },
+    {
+      "key": "quality",
+      "name": "汽车质量检测设备",
+      "description": "演示尺寸、气密和功能检测设备"
+    },
+    {
+      "key": "logistics",
+      "name": "厂内物流设备",
+      "description": "演示 AGV、输送和充电设备"
+    }
+  ],
+  "devices": [
+    {
+      "device_code": "DEMO-AUTO-STAMP-001",
+      "name": "A线车身件伺服压力机",
+      "model": "DEMO-SP-800",
+      "manufacturer": "示例冲压装备制造商",
+      "location": "演示工厂-A区-冲压线",
+      "purchase_date": "2022-02-18",
+      "commissioned_at": "2022-06-01",
+      "notes": "演示数据：用于展示冲压主设备的运行和维护状态。",
+      "category_keys": ["stamping"],
+      "desired_status": "in_service",
+      "transition_plan": [
+        {
+          "target_status": "in_service",
+          "reason": "演示：设备完成验收并投入冲压生产"
+        }
+      ]
+    },
+    {
+      "device_code": "DEMO-AUTO-STAMP-002",
+      "name": "B线开卷落料自动线",
+      "model": "DEMO-BL-450",
+      "manufacturer": "示例板材自动化制造商",
+      "location": "演示工厂-A区-落料线",
+      "purchase_date": "2023-01-10",
+      "commissioned_at": "2023-04-15",
+      "notes": "演示数据：用于展示待机状态的板料准备设备。",
+      "category_keys": ["stamping"],
+      "desired_status": "idle",
+      "transition_plan": []
+    },
+    {
+      "device_code": "DEMO-AUTO-WELD-001",
+      "name": "白车身点焊机器人工作站",
+      "model": "DEMO-RW-210",
+      "manufacturer": "示例焊装机器人制造商",
+      "location": "演示工厂-B区-焊装一工位",
+      "purchase_date": "2021-09-06",
+      "commissioned_at": "2022-01-20",
+      "notes": "演示数据：用于展示焊装机器人运行状态。",
+      "category_keys": ["welding"],
+      "desired_status": "in_service",
+      "transition_plan": [
+        {
+          "target_status": "in_service",
+          "reason": "演示：焊装工位处于批量生产状态"
+        }
+      ]
+    },
+    {
+      "device_code": "DEMO-AUTO-WELD-002",
+      "name": "焊装夹具视觉复核站",
+      "model": "DEMO-VI-120",
+      "manufacturer": "示例工业视觉制造商",
+      "location": "演示工厂-B区-焊装质量门",
+      "purchase_date": "2023-03-08",
+      "commissioned_at": "2023-07-12",
+      "notes": "演示数据：用于展示计划维护中的焊装检测设备。",
+      "category_keys": ["welding", "quality"],
+      "desired_status": "maintenance",
+      "transition_plan": [
+        {
+          "target_status": "maintenance",
+          "reason": "演示：进行镜头标定和工位节拍验证"
+        }
+      ]
+    },
+    {
+      "device_code": "DEMO-AUTO-PAINT-001",
+      "name": "面漆线六轴喷涂机器人",
+      "model": "DEMO-PR-600",
+      "manufacturer": "示例涂装机器人制造商",
+      "location": "演示工厂-C区-面漆喷房二",
+      "purchase_date": "2020-11-20",
+      "commissioned_at": "2021-05-18",
+      "notes": "演示数据：用于展示涂装设备的维护场景。",
+      "category_keys": ["paint"],
+      "desired_status": "maintenance",
+      "transition_plan": [
+        {
+          "target_status": "maintenance",
+          "reason": "演示：进行雾化器和供漆管路点检"
+        }
+      ]
+    },
+    {
+      "device_code": "DEMO-AUTO-PAINT-002",
+      "name": "涂装烘干炉循环风机",
+      "model": "DEMO-DF-315",
+      "manufacturer": "示例热工装备制造商",
+      "location": "演示工厂-C区-烘干炉三段",
+      "purchase_date": "2020-08-12",
+      "commissioned_at": "2021-03-05",
+      "notes": "演示数据：用于展示停用待检的通风设备。",
+      "category_keys": ["paint"],
+      "desired_status": "out_of_service",
+      "transition_plan": [
+        {
+          "target_status": "out_of_service",
+          "reason": "演示：振动值超限，停用等待轴承检查"
+        }
+      ]
+    },
+    {
+      "device_code": "DEMO-AUTO-ASM-001",
+      "name": "底盘合装高精度拧紧站",
+      "model": "DEMO-TS-090",
+      "manufacturer": "示例装配技术制造商",
+      "location": "演示工厂-D区-总装一线",
+      "purchase_date": "2024-01-15",
+      "commissioned_at": "2024-06-03",
+      "notes": "演示数据：用于展示新建待投产的总装设备。",
+      "category_keys": ["assembly"],
+      "desired_status": "idle",
+      "transition_plan": []
+    },
+    {
+      "device_code": "DEMO-AUTO-ASM-002",
+      "name": "车门装配助力机械臂",
+      "model": "DEMO-MA-050",
+      "manufacturer": "示例人机协作制造商",
+      "location": "演示工厂-D区-内饰装配二线",
+      "purchase_date": "2022-07-19",
+      "commissioned_at": "2022-10-28",
+      "notes": "演示数据：用于展示人机协作设备运行状态。",
+      "category_keys": ["assembly"],
+      "desired_status": "in_service",
+      "transition_plan": [
+        {
+          "target_status": "in_service",
+          "reason": "演示：设备用于内饰装配线正常生产"
+        }
+      ]
+    },
+    {
+      "device_code": "DEMO-AUTO-PWR-001",
+      "name": "发动机热试台架",
+      "model": "DEMO-ET-260",
+      "manufacturer": "示例动力测试装备制造商",
+      "location": "演示工厂-E区-动力总成试验室",
+      "purchase_date": "2019-04-22",
+      "commissioned_at": "2019-11-15",
+      "notes": "演示数据：用于展示因系统升级停用的测试设备。",
+      "category_keys": ["powertrain", "quality"],
+      "desired_status": "out_of_service",
+      "transition_plan": [
+        {
+          "target_status": "out_of_service",
+          "reason": "演示：冷却系统改造期间暂停使用"
+        }
+      ]
+    },
+    {
+      "device_code": "DEMO-AUTO-PWR-002",
+      "name": "动力电池包气密检测台",
+      "model": "DEMO-BP-180",
+      "manufacturer": "示例密封检测制造商",
+      "location": "演示工厂-E区-电池检测线",
+      "purchase_date": "2024-03-11",
+      "commissioned_at": "2024-08-20",
+      "notes": "演示数据：用于展示新能源动力总成检测设备。",
+      "category_keys": ["powertrain", "quality"],
+      "desired_status": "in_service",
+      "transition_plan": [
+        {
+          "target_status": "in_service",
+          "reason": "演示：设备投入电池包下线检测"
+        }
+      ]
+    },
+    {
+      "device_code": "DEMO-AUTO-QA-001",
+      "name": "车身尺寸三坐标测量机",
+      "model": "DEMO-CMM-700",
+      "manufacturer": "示例计量设备制造商",
+      "location": "演示工厂-F区-计量中心",
+      "purchase_date": "2021-06-30",
+      "commissioned_at": "2021-12-06",
+      "notes": "演示数据：用于展示计量设备维护状态。",
+      "category_keys": ["quality"],
+      "desired_status": "maintenance",
+      "transition_plan": [
+        {
+          "target_status": "maintenance",
+          "reason": "演示：执行年度精度校准和测头检查"
+        }
+      ]
+    },
+    {
+      "device_code": "DEMO-AUTO-QA-002",
+      "name": "旧版手动尺寸测量台",
+      "model": "DEMO-MT-090",
+      "manufacturer": "示例计量设备制造商",
+      "location": "演示工厂-F区-计量旧库区",
+      "purchase_date": "2016-08-22",
+      "commissioned_at": "2017-01-09",
+      "notes": "演示数据：用于展示退出使用但尚未报废的退役设备。",
+      "category_keys": ["quality"],
+      "desired_status": "retired",
+      "transition_plan": [
+        {
+          "target_status": "retired",
+          "reason": "演示：测量能力已由新设备替代，办理退役"
+        }
+      ]
+    },
+    {
+      "device_code": "DEMO-AUTO-LOG-001",
+      "name": "总装物料潜伏式AGV",
+      "model": "DEMO-AGV-300",
+      "manufacturer": "示例智能物流制造商",
+      "location": "演示工厂-D区-总装物流通道",
+      "purchase_date": "2023-09-05",
+      "commissioned_at": "2023-12-18",
+      "notes": "演示数据：用于展示待命充电物流设备。",
+      "category_keys": ["logistics"],
+      "desired_status": "idle",
+      "transition_plan": []
+    },
+    {
+      "device_code": "DEMO-AUTO-LOG-002",
+      "name": "旧版AGV手动充电站",
+      "model": "DEMO-CS-100",
+      "manufacturer": "示例智能物流制造商",
+      "location": "演示工厂-D区-物流旧库区",
+      "purchase_date": "2018-05-14",
+      "commissioned_at": "2018-08-30",
+      "notes": "演示数据：用于展示已退役后报废的受控状态路径。",
+      "category_keys": ["logistics"],
+      "desired_status": "scrapped",
+      "transition_plan": [
+        {
+          "target_status": "retired",
+          "reason": "演示：充电规格停止使用，设备退出运行"
+        },
+        {
+          "target_status": "scrapped",
+          "reason": "演示：完成资产处置审批后登记报废"
+        }
+      ]
+    }
+  ]
+}
