@@ -1,12 +1,6 @@
 name: Deploy
 
 on:
-  push:
-    branches:
-      - master
-      - codex/device-lifecycle-public-snapshot
-    paths-ignore:
-      - release-notes.md
   workflow_dispatch:
 
 permissions:
