@@ -1,0 +1,14 @@
+.vscode/*
+!.vscode/extensions.json
+backend/.env.test
+node_modules/
+backend/app/frontend/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# Local environment files and IDE settings
+.env
+frontend/.env
+.idea/
