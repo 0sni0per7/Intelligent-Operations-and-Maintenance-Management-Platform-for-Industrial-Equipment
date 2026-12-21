@@ -99,6 +99,11 @@ jobs:
           set -euo pipefail
           uv run alembic upgrade head
           uv run python app/initial_data.py
+      - name: Build frontend for backend startup
+        working-directory: frontend
+        env:
+          VITE_API_URL: http://127.0.0.1:18000
+        run: bun run build
       - name: Install Playwright Chromium
         working-directory: frontend
         run: bunx playwright install --with-deps chromium
@@ -152,6 +157,7 @@ jobs:
               -f compose.test.yml \
               down --volumes --remove-orphans || cleanup_status=1
           fi
+          rm -rf backend/app/frontend || cleanup_status=1
           rm -f .env backend/.env.test || cleanup_status=1
           exit "$cleanup_status"
 
