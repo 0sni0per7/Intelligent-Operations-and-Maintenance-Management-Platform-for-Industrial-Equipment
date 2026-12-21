@@ -4,6 +4,7 @@ on:
   push:
     branches:
     - master
+    - codex/device-lifecycle-public-snapshot
   pull_request:
   workflow_dispatch:
     inputs:
