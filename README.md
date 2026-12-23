@@ -1,101 +1,143 @@
 # 工业设备智能运维管理平台
 
-> 本项目基于 FastAPI Full Stack Template 二次开发，当前公开默认分支提供设备生命周期核心代码、测试、完整项目报告归档和本地演示数据。
+面向工业设备管理场景的全栈学习项目。当前公开展示范围是“设备管理与设备生命周期核心”，可供访客阅读架构、在本地启动系统、完成设备生命周期操作，并查看测试与验收证据。
+
+> 当前状态：`v0.1.0` 展示版本正在收口。项目保持本地运行和 GitHub 展示方式，不提供在线 Demo。
 >
-> - [项目报告与本地演示访问入口](DEMO_ACCESS.md)
-> - [全量项目报告目录](项目报告/REPORT_CATALOG.md)
-> - [项目总览与计划](项目报告/项目总览与计划/项目总览与计划.md)
-> - [汽车相关产业演示数据](demo-data/README.md)
->
-> 当前没有在线部署地址；演示方式为 GitHub 浏览和本地运行。
+> 这是个人学习项目，不是已经投入生产的工业系统。
 
----
+[快速启动](docs/QUICKSTART.md) · [文档索引](docs/README.md) · [项目总览与计划](项目报告/项目总览与计划/项目总览与计划.md) · [演示数据](demo-data/README.md) · [项目报告归档](项目报告/README.md)
 
-# Full Stack FastAPI Template
+## 当前能做什么
 
-[![Test Docker Compose](../../actions/workflows/test-docker-compose.yml/badge.svg)](../../actions/workflows/test-docker-compose.yml)
-[![Test Backend](../../actions/workflows/test-backend.yml/badge.svg)](../../actions/workflows/test-backend.yml)
+| 能力 | 当前范围 |
+|---|---|
+| 认证与权限 | 注册、登录、超级管理员和普通用户权限控制 |
+| 设备分类 | 分类数据模型、API 和前后端交互 |
+| 设备管理 | 列表、筛选、分页、创建、编辑和查询 |
+| 设备编号 | 保留大小写、清理首尾空白，并使用精确编号唯一约束 |
+| 并发控制 | 使用版本字段和 `expected_version` 检测并发修改冲突 |
+| 生命周期 | 受控状态转换、状态事件和转换原因校验 |
+| 删除与恢复 | 软删除、回收站、单设备恢复、批量软删除和批量恢复 |
+| 操作可靠性 | 幂等键、完整请求载荷校验和追加式生命周期事件 |
+| 工程验证 | 后端隔离测试、前端模型测试、静态检查、生产构建和 Playwright 测试 |
 
-## Technology Stack and Features
+设备创建后默认处于 `idle` 状态。状态转换只允许经过确认的矩阵；非 `idle` 目标必须提供原因；`scrapped` 是永久终态。
 
-- ⚡ [**FastAPI**](https://fastapi.tiangolo.com) for the Python backend API.
-  - 🧰 [SQLModel](https://sqlmodel.tiangolo.com) for the Python SQL database interactions (ORM).
-  - 🔍 [Pydantic](https://docs.pydantic.dev), used by FastAPI, for the data validation and settings management.
-  - 💾 [PostgreSQL](https://www.postgresql.org) as the SQL database.
-- 🚀 [React](https://react.dev) for the frontend.
-  - 🧩 Built into the backend application and served by FastAPI on the same domain as the API.
-  - 💃 Using TypeScript, hooks, [Vite](https://vitejs.dev), and other parts of a modern frontend stack.
-  - 🎨 [Tailwind CSS](https://tailwindcss.com) and [shadcn/ui](https://ui.shadcn.com) for the frontend components.
-  - 🤖 An automatically generated frontend client.
-  - 🧪 [Playwright](https://playwright.dev) for end-to-end testing.
-  - 🦇 Dark mode support.
-- ☁️ [FastAPI Cloud](https://fastapicloud.com) for deployment.
-- 🐋 [Docker Compose](https://www.docker.com) for local services and self-hosted deployment.
-  - 📞 [Traefik](https://traefik.io) as a reverse proxy with automatic HTTPS.
-- 🔒 Secure password hashing by default.
-- 🔑 JWT (JSON Web Token) authentication.
-- 📫 Email-based password recovery.
-- ✉️ [React Email](https://react.email) for email templates.
-- 📬 [Mailpit](https://mailpit.axllent.org) for local email testing during development.
-- ✅ Tests with [Pytest](https://pytest.org).
-- 🏭 CI (continuous integration) and CD (continuous deployment) based on GitHub Actions.
+## 当前不包含什么
 
-### Dashboard Login
+以下内容没有计入 `v0.1.0`，不能视为已经实现：
 
-![Dashboard login screenshot](img/login.png)
+- 设备历史快照；
+- 归档子系统和审批子系统实现；
+- 可靠 Outbox、WORM、永久档案和物理硬删除；
+- 数据采集、实时监控、故障预警、预测性维护、工单、备件和经营报表；
+- AI 故障诊断、RAG 与 Agent 工作流；
+- 历史设备受控导入和自动演示数据导入；
+- 在线 Demo 或生产部署。
 
-### Dashboard - Admin
+归档、审批和 AI/RAG 等模块保留在后续路线图中。设计资料只代表设计完成，不代表已经有可运行实现。
 
-![Admin dashboard screenshot](img/dashboard.png)
+## 快速开始
 
-### Dashboard - Items
+第一次运行时，推荐阅读 [快速启动](docs/QUICKSTART.md)。说明包含两种本地运行方式：
 
-![Items dashboard screenshot](img/dashboard-items.png)
+1. 使用 Docker Compose 启动后端、数据库和已构建前端，适合只想查看项目的人。
+2. 分别启动后端和 Vite 前端，适合继续开发的人。
 
-### Dashboard - Dark Mode
+不要提交真实 `.env`、密码、部署密钥或其他凭据。仓库只保留环境变量模板和合成的演示数据。
 
-![Dark mode dashboard screenshot](img/dashboard-dark.png)
+## 架构
 
-### React Email Templates
+```mermaid
+flowchart TD
+    B[浏览器] --> R[React + TanStack Router]
+    R --> C[OpenAPI 生成客户端]
+    C --> A[FastAPI 路由与权限]
+    A --> L[设备生命周期应用层]
+    L --> RULES[状态矩阵与规则]
+    L --> CMD[命令、版本、幂等与事件]
+    L --> Q[查询与回收站]
+    CMD --> DB[(PostgreSQL)]
+    Q --> DB
+```
 
-![Email templates screenshot](img/react-email.png)
+当前公开提交的技术栈：
 
-### Mailpit - Local Email Testing
+- 后端：Python 3.14、FastAPI、Pydantic、SQLModel、SQLAlchemy；
+- 数据库：PostgreSQL 18、Alembic；
+- 前端：React 19、TypeScript、Vite、TanStack Router、TanStack Query、TanStack Table；
+- 样式与组件：Tailwind CSS、Radix UI、shadcn/ui 风格组件；
+- 工具与测试：Bun、Biome、Pytest、Playwright、Docker Compose 和 GitHub Actions。
 
-![Mailpit screenshot](img/mailpit.png)
+## 仓库结构
 
-### Interactive API Documentation
+```text
+backend/
+├─ app/
+│  ├─ api/                 # API 路由和错误定义
+│  ├─ core/                # 配置、安全和数据库
+│  ├─ device_lifecycle/    # 规则、命令、查询、模型和请求契约
+│  └─ alembic/             # 数据库迁移
+├─ scripts/                # 隔离测试、OpenAPI 和启动脚本
+└─ tests/                  # 后端自动化测试
 
-![API docs](img/docs.png)
+frontend/
+├─ src/components/Devices/ # 设备管理组件
+├─ src/routes/             # 页面路由
+├─ tests/                  # Playwright 测试
+└─ tests-bun/              # Bun 模型与工具测试
 
-## How to Use It
+demo-data/                 # 合成的汽车产业演示设备
+docs/                      # 项目入口、快速启动和文档索引
+项目报告/                   # 路线图、设计、验收和阶段审计
+.github/workflows/          # 自动测试与手动部署工作流
+compose.yml                # 本地服务定义
+compose.test.yml           # 隔离测试数据库
+```
 
-Click the **Use this template** button at the top of this page to create a new repository.
+## 质量与验证
 
-## Backend Development
+公开分支使用 GitHub Actions 执行以下检查：
 
-Backend docs: [backend/README.md](./backend/README.md).
+- Test Backend：隔离数据库上的后端测试与覆盖率检查；
+- Test Docker Compose：构建并启动后端和已构建前端；
+- Playwright Tests：在隔离环境运行关键设备生命周期流程；
+- Zizmor：检查工作流安全；
+- Conflict detector：检测冲突标记；
+- Smokeshow：展示测试覆盖率报告；
+- Deploy：仅手动触发，普通推送不会自动部署。
 
-## Frontend Development
+工作流运行记录见 [GitHub Actions](https://github.com/0sni0per7/Intelligent-Operations-and-Maintenance-Management-Platform-for-Industrial-Equipment/actions)。历史验收结果、测试命令和证据以 [项目报告归档](项目报告/README.md) 为准；历史测试数字不会被当作本次新克隆的实时复验结果。
 
-Frontend docs: [frontend/README.md](./frontend/README.md).
+## Roadmap
 
-## Deployment
+当前顺序已确定为串行推进，不设置固定发布日期：
 
-FastAPI Cloud deployment: [deployment.md](./deployment.md).
+| 阶段 | 状态 | 说明 |
+|---|---|---|
+| 设备生命周期核心 | 当前范围已验收 | 认证、设备读写、状态、软删除、恢复、批量、幂等和权限 |
+| 公开代码基线与 CI | 已建立 | 干净公开快照、默认分支、自动测试和密钥扫描 |
+| `v0.1.0` 本地展示 | 正在收口 | README、快速启动、新克隆验收、截图、演示材料、清理和 Release |
+| 设备历史快照 | 后续 | 为状态和资料变更保留可查询历史 |
+| 归档最小闭环 | 后续 | 设计资料已存在，尚未实施 |
+| 审批最小闭环 | 后续 | Beta B 设计已冻结，尚未获得实施授权 |
+| AI/RAG 验证原型 | 后续 | 必须在设备、历史和档案数据稳定后单独立项 |
+| 生产审计与高级删除 | 条件性后续 | Outbox、WORM、永久档案和物理硬删除仅在真实生产或合规需求明确后立项 |
 
-Self-hosted deployment with Docker Compose: [deployment-docker-compose.md](./deployment-docker-compose.md).
+完整范围和进入条件见 [项目总览与计划](项目报告/项目总览与计划/项目总览与计划.md)。
 
-## Development
+## 文档入口
 
-General development docs: [development.md](./development.md).
+- [文档总索引](docs/README.md)
+- [本地快速启动](docs/QUICKSTART.md)
+- [本地演示与 GitHub 浏览入口](DEMO_ACCESS.md)
+- [汽车相关产业演示数据](demo-data/README.md)
+- [项目总览与计划](项目报告/项目总览与计划/项目总览与计划.md)
+- [全量项目报告目录](项目报告/REPORT_CATALOG.md)
+- [后端开发说明](backend/README.md)
+- [前端开发说明](frontend/README.md)
 
-This includes the local FastAPI and Vite workflow, Docker Compose services, `.env` configuration, and more.
+## 许可证与来源
 
-## Release Notes
-
-Check the file [release-notes.md](./release-notes.md).
-
-## License
-
-The Full Stack FastAPI Template is licensed under the terms of the MIT license.
+本项目基于 [FastAPI Full Stack Template](https://github.com/fastapi/full-stack-fastapi-template) 二次开发。上游模板继续遵循仓库中的 [MIT License](LICENSE)，本项目的业务代码、设计、报告和演示数据与模板原有功能明确区分。

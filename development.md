@@ -1,5 +1,7 @@
 # FastAPI Project - Development
 
+> 本页保留上游模板的开发说明，供查询底层工具链。项目访客请优先阅读 [本地快速启动](docs/QUICKSTART.md)；当本页与项目配置不一致时，以项目快速启动、环境变量模板和当前 CI 工作流为准。
+
 ## Local Development
 
 For local development, run PostgreSQL and Mailpit with Docker Compose, and run the FastAPI and Vite development servers locally.
@@ -99,7 +101,7 @@ docker compose watch
 
 ## The `.env` File
 
-The tracked `.env` file contains local development defaults, passwords, and other configuration. Its hostnames use `localhost` for processes running on your machine. Docker Compose overrides hostnames such as the database and SMTP server with their Compose service names.
+The local `.env` file is created from `.env.example`, contains development defaults, and is ignored by Git. Its hostnames use `localhost` for processes running on your machine. Docker Compose overrides hostnames such as the database and SMTP server with their Compose service names. Never commit real credentials.
 
 Do not store deployment secrets in `.env`. Configure them as described in the [FastAPI Cloud deployment guide](./deployment.md) or the [Docker Compose deployment guide](./deployment-docker-compose.md).
 
