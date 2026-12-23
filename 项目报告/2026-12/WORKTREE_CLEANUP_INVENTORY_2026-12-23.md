@@ -98,3 +98,20 @@ D:\work\python\industrial-iot-platform-worktree-quarantine-2026-12-23\CLEANUP_AC
 | B：`.idea/` 等公开候选不存在的本地配置 | 从主工作目录移除 | 10 |
 
 清理后主工作副本还有 11 个已跟踪修改和 54 条未跟踪记录；这些属于尚未批准的其余内容，保持原位。Git 状态中没有新增已删除文件。
+
+## 8. 默认克隆目录迁移
+
+本项目后续 GitHub 克隆和验收副本的默认根目录确定为：
+
+```text
+D:\work\github clone temp
+```
+
+此前位于系统临时目录的两个副本已经完整迁移：
+
+| 用途 | 新路径 |
+|---|---|
+| 公开文档与发布候选 worktree | `D:\work\github clone temp\codex-v0.1.0-public-presentation` |
+| 全新克隆验收副本 | `D:\work\github clone temp\codex-v010-fresh-clone` |
+
+迁移采用先复制、再验证、最后删除旧副本的顺序。两个新路径的 Git 分支、提交和工作区状态均已验证；独立 worktree 已运行 `git worktree repair`；验收副本的 Python 与 9 项 Bun 测试在迁移后可继续运行。原系统临时目录中的两个副本已删除。
