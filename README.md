@@ -24,6 +24,18 @@
 
 设备创建后默认处于 `idle` 状态。状态转换只允许经过确认的矩阵；非 `idle` 目标必须提供原因；`scrapped` 是永久终态。
 
+## 项目界面
+
+以下截图来自本地全新克隆和合成演示数据，不含真实凭据、个人设备或生产地址。
+
+![设备列表与筛选](docs/assets/images/device-list.png)
+
+![设备状态转换](docs/assets/images/device-status-dialog.png)
+
+![设备回收站](docs/assets/images/device-recycle-bin.png)
+
+[观看 62 秒设备生命周期演示视频](docs/assets/demo/device-lifecycle-demo.webm)
+
 ## 当前不包含什么
 
 以下内容没有计入 `v0.1.0`，不能视为已经实现：
@@ -61,6 +73,8 @@ flowchart TD
     CMD --> DB[(PostgreSQL)]
     Q --> DB
 ```
+
+详细说明见 [系统架构](docs/ARCHITECTURE.md) 和 [设备生命周期](docs/DEVICE_LIFECYCLE.md)。
 
 当前公开提交的技术栈：
 

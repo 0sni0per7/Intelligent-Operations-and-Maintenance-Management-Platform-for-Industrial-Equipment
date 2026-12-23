@@ -18,6 +18,8 @@
 | 文档 | 用途 |
 |---|---|
 | [本地快速启动](QUICKSTART.md) | 推荐运行方式、默认端口、环境文件、登录和停止方式 |
+| [系统架构](ARCHITECTURE.md) | 浏览器、前端、API、生命周期模块和数据库之间的职责 |
+| [设备生命周期](DEVICE_LIFECYCLE.md) | 状态矩阵、软删除、回收站、版本和设备编号规则 |
 | [后端开发说明](../backend/README.md) | 后端依赖、迁移、测试和邮件模板资料 |
 | [前端开发说明](../frontend/README.md) | Vite、Bun、OpenAPI 客户端和 Playwright 资料 |
 | [环境变量模板](../.env.example) | 后端、数据库和本地邮件的占位配置 |
@@ -25,6 +27,17 @@
 | [隔离测试数据库模板](../backend/.env.test.example) | 后端隔离测试的占位配置 |
 
 真实 `.env` 和 `backend/.env.test` 只保存在本机并被 Git 忽略，不得提交。
+
+## 界面与演示材料
+
+| 材料 | 内容 |
+|---|---|
+| [登录界面](../docs/assets/images/login.png) | 本地登录入口 |
+| [设备列表](../docs/assets/images/device-list.png) | 合成汽车产业设备、状态和分类 |
+| [新建设备](../docs/assets/images/device-create-dialog.png) | 设备编号、名称和基础信息 |
+| [状态转换](../docs/assets/images/device-status-dialog.png) | 受控状态与必填原因 |
+| [设备回收站](../docs/assets/images/device-recycle-bin.png) | 删除原因、恢复和保留到期时间 |
+| [设备生命周期视频](../docs/assets/demo/device-lifecycle-demo.webm) | 约 62 秒真实操作录像，不录制密码输入 |
 
 ## 当前项目状态与证据
 
@@ -36,6 +49,7 @@
 | [设备生命周期核心验收](../项目报告/2026-12/DEVICE_LIFECYCLE_CORE_ACCEPTANCE_2026-12-07.md) | 当前范围的历史验收证据 |
 | [公开基线现场审计](../项目报告/2026-12/PUBLIC_V010_BASELINE_AUDIT_2026-12-23.md) | 2026-12-23 对默认分支、CI 和本地现场的实时核对 |
 | [全新克隆验收](../项目报告/2026-12/PUBLIC_V010_FRESH_CLONE_ACCEPTANCE_2026-12-23.md) | 2026-12-23 新克隆启动、核心流程和质量检查结果 |
+| [演示材料验收](../项目报告/2026-12/PUBLIC_V010_DEMO_MATERIALS_2026-12-23.md) | 截图、视频、架构图和隐私检查记录 |
 | [GitHub Actions](https://github.com/0sni0per7/Intelligent-Operations-and-Maintenance-Management-Platform-for-Industrial-Equipment/actions) | 最新自动检查结果 |
 
 历史验收不等于本轮重跑。每次发布前都要从公开分支重新克隆并记录当前提交、命令和结果。
