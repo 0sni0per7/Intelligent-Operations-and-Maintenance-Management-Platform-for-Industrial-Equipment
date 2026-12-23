@@ -50,6 +50,7 @@
 | [公开基线现场审计](../项目报告/2026-12/PUBLIC_V010_BASELINE_AUDIT_2026-12-23.md) | 2026-12-23 对默认分支、CI 和本地现场的实时核对 |
 | [全新克隆验收](../项目报告/2026-12/PUBLIC_V010_FRESH_CLONE_ACCEPTANCE_2026-12-23.md) | 2026-12-23 新克隆启动、核心流程和质量检查结果 |
 | [演示材料验收](../项目报告/2026-12/PUBLIC_V010_DEMO_MATERIALS_2026-12-23.md) | 截图、视频、架构图和隐私检查记录 |
+| [主 worktree 清理盘点](../项目报告/2026-12/WORKTREE_CLEANUP_INVENTORY_2026-12-23.md) | 隔离备份、内容摘要和删除前审核边界 |
 | [GitHub Actions](https://github.com/0sni0per7/Intelligent-Operations-and-Maintenance-Management-Platform-for-Industrial-Equipment/actions) | 最新自动检查结果 |
 
 历史验收不等于本轮重跑。每次发布前都要从公开分支重新克隆并记录当前提交、命令和结果。
