@@ -35,6 +35,7 @@
 | [全量项目报告目录](../项目报告/REPORT_CATALOG.md) | 报告清单和文件摘要 |
 | [设备生命周期核心验收](../项目报告/2026-12/DEVICE_LIFECYCLE_CORE_ACCEPTANCE_2026-12-07.md) | 当前范围的历史验收证据 |
 | [公开基线现场审计](../项目报告/2026-12/PUBLIC_V010_BASELINE_AUDIT_2026-12-23.md) | 2026-12-23 对默认分支、CI 和本地现场的实时核对 |
+| [全新克隆验收](../项目报告/2026-12/PUBLIC_V010_FRESH_CLONE_ACCEPTANCE_2026-12-23.md) | 2026-12-23 新克隆启动、核心流程和质量检查结果 |
 | [GitHub Actions](https://github.com/0sni0per7/Intelligent-Operations-and-Maintenance-Management-Platform-for-Industrial-Equipment/actions) | 最新自动检查结果 |
 
 历史验收不等于本轮重跑。每次发布前都要从公开分支重新克隆并记录当前提交、命令和结果。
