@@ -1,6 +1,8 @@
 # Release Notes
 
-## v0.1.0 — Device Lifecycle Local MVP
+## 0.1.0 (2026-12-24)
+
+### Device Lifecycle Local MVP
 
 `v0.1.0` 是工业设备智能运维管理平台的第一个本地展示版本，聚焦设备管理与受控设备生命周期。
 

@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Generate the public project-report catalog from tracked workspace files."""
 
 from __future__ import annotations
@@ -14,7 +13,7 @@ MACRO_DIRECTORY = "项目总览与计划"
 
 def sha256_prefix(path: Path) -> str:
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
-    return digest[:12].upper()
+    return digest[:12]
 
 
 def ordered_categories() -> list[Path]:
