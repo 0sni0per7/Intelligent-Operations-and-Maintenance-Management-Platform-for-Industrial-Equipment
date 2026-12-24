@@ -1,5 +1,5 @@
 {
-  "name": "fastapi-full-stack-template",
+  "name": "industrial-equipment-om-platform",
   "private": true,
   "workspaces": [
     "frontend",

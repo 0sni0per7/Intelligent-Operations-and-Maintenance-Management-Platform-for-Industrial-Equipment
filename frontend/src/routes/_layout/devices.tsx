@@ -203,7 +203,7 @@ export const Route = createFileRoute("/_layout/devices")({
   head: () => ({
     meta: [
       {
-        title: "Devices - FastAPI Template",
+        title: "Devices - 工业设备智能运维管理平台",
       },
     ],
   }),

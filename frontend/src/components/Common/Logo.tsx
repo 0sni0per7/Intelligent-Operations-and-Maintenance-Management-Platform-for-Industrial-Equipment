@@ -1,11 +1,7 @@
 import { Link } from "@tanstack/react-router"
+import { Factory } from "lucide-react"
 
-import { useTheme } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
-import icon from "/assets/images/fastapi-icon.svg"
-import iconLight from "/assets/images/fastapi-icon-light.svg"
-import logo from "/assets/images/fastapi-logo.svg"
-import logoLight from "/assets/images/fastapi-logo-light.svg"
 
 interface LogoProps {
   variant?: "full" | "icon" | "responsive"
@@ -18,38 +14,30 @@ export function Logo({
   className,
   asLink = true,
 }: LogoProps) {
-  const { resolvedTheme } = useTheme()
-  const isDark = resolvedTheme === "dark"
-
-  const fullLogo = isDark ? logoLight : logo
-  const iconLogo = isDark ? iconLight : icon
+  const mark = (
+    <Factory aria-hidden="true" className={cn("size-5", className)} />
+  )
+  const brand = (
+    <span className="flex min-w-0 items-center gap-2 font-semibold">
+      {mark}
+      <span className="truncate group-data-[collapsible=icon]:hidden">
+        工业设备运维
+      </span>
+    </span>
+  )
 
   const content =
     variant === "responsive" ? (
       <>
-        <img
-          src={fullLogo}
-          alt="FastAPI"
-          className={cn(
-            "h-6 w-auto group-data-[collapsible=icon]:hidden",
-            className,
-          )}
-        />
-        <img
-          src={iconLogo}
-          alt="FastAPI"
-          className={cn(
-            "size-5 hidden group-data-[collapsible=icon]:block",
-            className,
-          )}
-        />
+        <span className="group-data-[collapsible=icon]:hidden">{brand}</span>
+        <span className="hidden group-data-[collapsible=icon]:block">
+          {mark}
+        </span>
       </>
+    ) : variant === "full" ? (
+      brand
     ) : (
-      <img
-        src={variant === "full" ? fullLogo : iconLogo}
-        alt="FastAPI"
-        className={cn(variant === "full" ? "h-6 w-auto" : "size-5", className)}
-      />
+      mark
     )
 
   if (!asLink) {
