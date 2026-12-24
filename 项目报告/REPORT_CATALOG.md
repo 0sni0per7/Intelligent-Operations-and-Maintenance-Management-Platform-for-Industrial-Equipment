@@ -3,14 +3,14 @@
 > 生成方式：运行 `python scripts/generate_report_catalog.py`。
 >
 > 收录方式：收录 `项目报告/` 下各分类目录中的全部文件，不按名称、主题或格式筛选。
-> 收录数量：72 份。保留策略：全部保留。
+> 收录数量：73 份。保留策略：全部保留。
 
 ## 分类统计
 
 | 分类 | 数量 | 保留数量 |
 |---|---:|---:|
 | 项目总览与计划 | 8 | 8 |
-| 2026-12 | 26 | 26 |
+| 2026-12 | 27 | 27 |
 | 2026-11 | 38 | 38 |
 
 ## 项目总览与计划
@@ -24,7 +24,7 @@
 | [PUBLIC_ROADMAP_2026-12-23.md](<项目总览与计划/PUBLIC_ROADMAP_2026-12-23.md>) | 保留 | 5d85be6eddfc |
 | [README.md](<项目总览与计划/README.md>) | 保留 | 8a071b66f175 |
 | [工业设备智能运维管理平台_项目总记忆_2026-11-25_更新版.md](<项目总览与计划/工业设备智能运维管理平台_项目总记忆_2026-11-25_更新版.md>) | 保留 | d09d55926ac8 |
-| [项目总览与计划.md](<项目总览与计划/项目总览与计划.md>) | 保留 | 7248e5dee628 |
+| [项目总览与计划.md](<项目总览与计划/项目总览与计划.md>) | 保留 | a4ca8d5606de |
 
 ## 2026-12
 
@@ -50,6 +50,7 @@
 | [PUBLIC_V010_BASELINE_AUDIT_2026-12-23.md](<2026-12/PUBLIC_V010_BASELINE_AUDIT_2026-12-23.md>) | 保留 | 345a5835eac4 |
 | [PUBLIC_V010_DEMO_MATERIALS_2026-12-23.md](<2026-12/PUBLIC_V010_DEMO_MATERIALS_2026-12-23.md>) | 保留 | 6a08356b0fe2 |
 | [PUBLIC_V010_FRESH_CLONE_ACCEPTANCE_2026-12-23.md](<2026-12/PUBLIC_V010_FRESH_CLONE_ACCEPTANCE_2026-12-23.md>) | 保留 | d50c0ae83367 |
+| [PUBLIC_V010_RELEASE_ACCEPTANCE_2026-12-24.md](<2026-12/PUBLIC_V010_RELEASE_ACCEPTANCE_2026-12-24.md>) | 保留 | 0bc928e65e3e |
 | [PUBLISH_BASELINE_AND_FILE_OWNERSHIP_2026-12-18.md](<2026-12/PUBLISH_BASELINE_AND_FILE_OWNERSHIP_2026-12-18.md>) | 保留 | 31999a249be3 |
 | [STRUCTURE_OPTIMIZATION_2026-12-18.md](<2026-12/STRUCTURE_OPTIMIZATION_2026-12-18.md>) | 保留 | 059e2441ba44 |
 | [WEEKLY_STAGE_SUMMARY_2026-12-04.md](<2026-12/WEEKLY_STAGE_SUMMARY_2026-12-04.md>) | 保留 | 8ee568cbd3a2 |
