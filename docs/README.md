@@ -37,13 +37,15 @@
 | [新建设备](../docs/assets/images/device-create-dialog.png) | 设备编号、名称和基础信息 |
 | [状态转换](../docs/assets/images/device-status-dialog.png) | 受控状态与必填原因 |
 | [设备回收站](../docs/assets/images/device-recycle-bin.png) | 删除原因、恢复和保留到期时间 |
-| [设备生命周期视频](../docs/assets/demo/device-lifecycle-demo.webm) | 约 62 秒真实操作录像，不录制密码输入 |
+| [设备生命周期视频](../docs/assets/demo/device-lifecycle-demo.webm) | 约 64 秒真实操作录像，不录制密码输入 |
 
 ## 当前项目状态与证据
 
 | 文档 | 状态含义 |
 |---|---|
 | [项目总览与计划](../项目报告/项目总览与计划/项目总览与计划.md) | 当前范围、里程碑、风险和 `v0.1.0` 验收标准 |
+| [公开路线图](../项目报告/项目总览与计划/PUBLIC_ROADMAP_2026-12-23.md) | 已实现范围、后续串行顺序和进入条件 |
+| [Release Notes](../release-notes.md) | `v0.1.0` 能力、验证、限制和快速开始 |
 | [项目报告归档](../项目报告/README.md) | 归档原则和报告访问入口 |
 | [全量项目报告目录](../项目报告/REPORT_CATALOG.md) | 报告清单和文件摘要 |
 | [设备生命周期核心验收](../项目报告/2026-12/DEVICE_LIFECYCLE_CORE_ACCEPTANCE_2026-12-07.md) | 当前范围的历史验收证据 |

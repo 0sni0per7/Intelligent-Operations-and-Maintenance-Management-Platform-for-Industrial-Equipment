@@ -3,13 +3,13 @@
 > 生成方式：运行 `python scripts/generate_report_catalog.py`。
 >
 > 收录方式：收录 `项目报告/` 下各分类目录中的全部文件，不按名称、主题或格式筛选。
-> 收录数量：71 份。保留策略：全部保留。
+> 收录数量：72 份。保留策略：全部保留。
 
 ## 分类统计
 
 | 分类 | 数量 | 保留数量 |
 |---|---:|---:|
-| 项目总览与计划 | 7 | 7 |
+| 项目总览与计划 | 8 | 8 |
 | 2026-12 | 26 | 26 |
 | 2026-11 | 38 | 38 |
 
@@ -21,6 +21,7 @@
 | [D01_D60_APPROVAL_GAP_SEAL_2026-12-02.md](<项目总览与计划/D01_D60_APPROVAL_GAP_SEAL_2026-12-02.md>) | 保留 | 4F26494A3CC4 |
 | [GITHUB_MVP_LAUNCH_PLAN_2026-12-14.md](<项目总览与计划/GITHUB_MVP_LAUNCH_PLAN_2026-12-14.md>) | 保留 | 927DB669E480 |
 | [GITHUB_MVP_LAUNCH_PLAN_2026-12-17.md](<项目总览与计划/GITHUB_MVP_LAUNCH_PLAN_2026-12-17.md>) | 保留 | 52AE603FC4F9 |
+| [PUBLIC_ROADMAP_2026-12-23.md](<项目总览与计划/PUBLIC_ROADMAP_2026-12-23.md>) | 保留 | 5D85BE6EDDFC |
 | [README.md](<项目总览与计划/README.md>) | 保留 | 8A071B66F175 |
 | [工业设备智能运维管理平台_项目总记忆_2026-11-25_更新版.md](<项目总览与计划/工业设备智能运维管理平台_项目总记忆_2026-11-25_更新版.md>) | 保留 | D09D55926AC8 |
 | [项目总览与计划.md](<项目总览与计划/项目总览与计划.md>) | 保留 | 7248E5DEE628 |
@@ -54,7 +55,7 @@
 | [WEEKLY_STAGE_SUMMARY_2026-12-04.md](<2026-12/WEEKLY_STAGE_SUMMARY_2026-12-04.md>) | 保留 | 8EE568CBD3A2 |
 | [WEEKLY_STAGE_SUMMARY_2026-12-11.md](<2026-12/WEEKLY_STAGE_SUMMARY_2026-12-11.md>) | 保留 | 95FF42212559 |
 | [WEEKLY_STAGE_SUMMARY_2026-12-18.md](<2026-12/WEEKLY_STAGE_SUMMARY_2026-12-18.md>) | 保留 | 090891FCF778 |
-| [WORKTREE_CLEANUP_INVENTORY_2026-12-23.md](<2026-12/WORKTREE_CLEANUP_INVENTORY_2026-12-23.md>) | 保留 | DE5017B1F725 |
+| [WORKTREE_CLEANUP_INVENTORY_2026-12-23.md](<2026-12/WORKTREE_CLEANUP_INVENTORY_2026-12-23.md>) | 保留 | 52280D27149D |
 
 ## 2026-11
 

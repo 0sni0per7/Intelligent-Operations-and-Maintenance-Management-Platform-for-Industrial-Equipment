@@ -6,7 +6,7 @@
 >
 > 这是个人学习项目，不是已经投入生产的工业系统。
 
-[快速启动](docs/QUICKSTART.md) · [文档索引](docs/README.md) · [项目总览与计划](项目报告/项目总览与计划/项目总览与计划.md) · [演示数据](demo-data/README.md) · [项目报告归档](项目报告/README.md)
+[快速启动](docs/QUICKSTART.md) · [文档索引](docs/README.md) · [公开路线图](项目报告/项目总览与计划/PUBLIC_ROADMAP_2026-12-23.md) · [项目总览与计划](项目报告/项目总览与计划/项目总览与计划.md) · [演示数据](demo-data/README.md)
 
 ## 当前能做什么
 
@@ -34,7 +34,7 @@
 
 ![设备回收站](docs/assets/images/device-recycle-bin.png)
 
-[观看 62 秒设备生命周期演示视频](docs/assets/demo/device-lifecycle-demo.webm)
+[观看 64 秒设备生命周期演示视频](docs/assets/demo/device-lifecycle-demo.webm)
 
 ## 当前不包含什么
 
@@ -145,6 +145,8 @@ compose.test.yml           # 隔离测试数据库
 
 - [文档总索引](docs/README.md)
 - [本地快速启动](docs/QUICKSTART.md)
+- [公开路线图](项目报告/项目总览与计划/PUBLIC_ROADMAP_2026-12-23.md)
+- [v0.1.0 Release Notes](release-notes.md)
 - [本地演示与 GitHub 浏览入口](DEMO_ACCESS.md)
 - [汽车相关产业演示数据](demo-data/README.md)
 - [项目总览与计划](项目报告/项目总览与计划/项目总览与计划.md)
