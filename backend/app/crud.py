@@ -7,6 +7,8 @@ from sqlalchemy.orm import selectinload
 from sqlmodel import Session, col, select
 
 from app.core.security import get_password_hash, verify_password
+from app.device_history.commands import HistoryActor, append_device_history_revision
+from app.device_history.models import DeviceHistoryOperationType
 from app.device_lifecycle.errors import DeviceVersionConflict
 from app.device_lifecycle.models import DeviceDeletionCycle
 from app.errors import (
@@ -30,6 +32,7 @@ from app.models import (
     User,
     UserCreate,
     UserUpdate,
+    get_datetime_utc,
     normalize_device_code,
 )
 
@@ -207,7 +210,12 @@ def _require_device(*, session: Session, device_id: uuid.UUID) -> Device:
     return device
 
 
-def create_device(*, session: Session, device_in: DeviceCreate) -> Device:
+def create_device(
+    *,
+    session: Session,
+    device_in: DeviceCreate,
+    actor: User | None = None,
+) -> Device:
     normalized_code = normalize_device_code(device_in.device_code)
     try:
         if get_device_by_code(session=session, device_code=normalized_code):
@@ -236,6 +244,14 @@ def create_device(*, session: Session, device_in: DeviceCreate) -> Device:
             device_id=db_device.id,
             category_ids=[category.id for category in categories],
         )
+        if actor is not None:
+            append_device_history_revision(
+                session=session,
+                device=db_device,
+                operation_type=DeviceHistoryOperationType.DEVICE_CREATED,
+                actor=HistoryActor.from_user(actor),
+                occurred_at=db_device.created_at,
+            )
         session.commit()
     except IntegrityError as exc:
         session.rollback()
@@ -254,6 +270,7 @@ def update_device(
     session: Session,
     db_device: Device,
     device_in: DeviceUpdate,
+    actor: User | None = None,
 ) -> Device:
     update_data = device_in.model_dump(exclude_unset=True)
     expected_version = update_data.pop("expected_version")
@@ -301,6 +318,15 @@ def update_device(
                 session=session,
                 device_id=db_device.id,
                 category_ids=category_ids,
+            )
+        session.flush()
+        if actor is not None:
+            append_device_history_revision(
+                session=session,
+                device=db_device,
+                operation_type=DeviceHistoryOperationType.DEVICE_UPDATED,
+                actor=HistoryActor.from_user(actor),
+                occurred_at=get_datetime_utc(),
             )
         session.commit()
     except IntegrityError as exc:

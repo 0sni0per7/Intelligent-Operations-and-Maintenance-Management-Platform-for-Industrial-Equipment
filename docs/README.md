@@ -20,6 +20,7 @@
 | [本地快速启动](QUICKSTART.md) | 推荐运行方式、默认端口、环境文件、登录和停止方式 |
 | [系统架构](ARCHITECTURE.md) | 浏览器、前端、API、生命周期模块和数据库之间的职责 |
 | [设备生命周期](DEVICE_LIFECYCLE.md) | 状态矩阵、软删除、回收站、版本和设备编号规则 |
+| [设备历史设计](../项目报告/2026-12/DEVICE_HISTORY_SNAPSHOT_DESIGN_2026-12-25.md) | M7 范围、数据模型、事务、API、权限、前端和验收契约 |
 | [后端开发说明](../backend/README.md) | 后端依赖、迁移、测试和邮件模板资料 |
 | [前端开发说明](../frontend/README.md) | Vite、Bun、OpenAPI 客户端和 Playwright 资料 |
 | [环境变量模板](../.env.example) | 后端、数据库和本地邮件的占位配置 |
@@ -54,6 +55,7 @@
 | [演示材料验收](../项目报告/2026-12/PUBLIC_V010_DEMO_MATERIALS_2026-12-23.md) | 截图、视频、架构图和隐私检查记录 |
 | [主 worktree 清理盘点](../项目报告/2026-12/WORKTREE_CLEANUP_INVENTORY_2026-12-23.md) | 隔离备份、内容摘要和删除前审核边界 |
 | [v0.1.0 最终验收](../项目报告/2026-12/PUBLIC_V010_RELEASE_ACCEPTANCE_2026-12-24.md) | 默认分支 CI、公开克隆、Release、Tag 和密钥扫描证据 |
+| [M7 设备历史实施报告](../项目报告/2026-12/DEVICE_HISTORY_SNAPSHOT_IMPLEMENTATION_REPORT_2026-12-25.md) | 不可变快照、迁移、权限、抽屉和专项测试结果 |
 | [GitHub Actions](https://github.com/0sni0per7/Intelligent-Operations-and-Maintenance-Management-Platform-for-Industrial-Equipment/actions) | 最新自动检查结果 |
 
 历史验收不等于本轮重跑。每次发布前都要从公开分支重新克隆并记录当前提交、命令和结果。

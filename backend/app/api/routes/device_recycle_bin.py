@@ -116,6 +116,9 @@ def restore_recycled_device(
     except DeviceLifecycleError as exc:
         session.rollback()
         raise_device_lifecycle_error(exc)
+    except Exception:
+        session.rollback()
+        raise
 
 
 @router.patch(
@@ -143,6 +146,9 @@ def update_recycled_device_retention(
     except DeviceLifecycleError as exc:
         session.rollback()
         raise_device_lifecycle_error(exc)
+    except Exception:
+        session.rollback()
+        raise
 
 
 @router.post(
@@ -170,3 +176,6 @@ def correct_recycled_device_reason(
     except DeviceLifecycleError as exc:
         session.rollback()
         raise_device_lifecycle_error(exc)
+    except Exception:
+        session.rollback()
+        raise

@@ -22,6 +22,7 @@ fileConfig(config.config_file_name)
 from app.models import SQLModel  # noqa
 from app.core.config import settings # noqa
 from app.device_lifecycle import models as device_lifecycle_models  # noqa
+from app.device_history import models as device_history_models  # noqa
 
 target_metadata = SQLModel.metadata
 

@@ -45,3 +45,6 @@ def transition_status(
     except DeviceLifecycleError as exc:
         session.rollback()
         raise_device_lifecycle_error(exc)
+    except Exception:
+        session.rollback()
+        raise

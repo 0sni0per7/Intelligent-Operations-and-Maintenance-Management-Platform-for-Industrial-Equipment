@@ -82,14 +82,18 @@ const baseColumns: ColumnDef<DataTableFeatures, DevicePublic>[] = [
   },
 ]
 
-const actionsColumn: ColumnDef<DataTableFeatures, DevicePublic> = {
-  id: "actions",
-  header: () => <span className="sr-only">Actions</span>,
-  cell: ({ row }) => (
-    <div className="flex justify-end">
-      <DeviceActionsMenu device={row.original} />
-    </div>
-  ),
+function getActionsColumn(
+  canManage: boolean,
+): ColumnDef<DataTableFeatures, DevicePublic> {
+  return {
+    id: "actions",
+    header: () => <span className="sr-only">Actions</span>,
+    cell: ({ row }) => (
+      <div className="flex justify-end">
+        <DeviceActionsMenu device={row.original} canManage={canManage} />
+      </div>
+    ),
+  }
 }
 
 interface DeviceSelectionControls {
@@ -141,13 +145,14 @@ export function getDeviceColumns(
   currentUser: UserPublic | null | undefined,
   selection?: DeviceSelectionControls,
 ): ColumnDef<DataTableFeatures, DevicePublic>[] {
-  if (currentUser?.is_superuser !== true) {
+  if (!currentUser) {
     return baseColumns
   }
 
+  const canManage = currentUser.is_superuser === true
   return [
-    ...(selection ? [getSelectionColumn(selection)] : []),
+    ...(canManage && selection ? [getSelectionColumn(selection)] : []),
     ...baseColumns,
-    actionsColumn,
+    getActionsColumn(canManage),
   ]
 }

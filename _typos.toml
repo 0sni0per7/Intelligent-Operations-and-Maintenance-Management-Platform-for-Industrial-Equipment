@@ -1,2 +1,8 @@
 [files]
 extend-exclude = ["项目报告/REPORT_CATALOG.md"]
+
+[default.extend-identifiers]
+alls-green-playwright = "alls-green-playwright"
+
+[default.extend-words]
+alls = "alls"

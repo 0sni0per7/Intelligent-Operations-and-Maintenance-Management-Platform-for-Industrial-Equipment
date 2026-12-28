@@ -2,7 +2,7 @@
 
 import { type Client, type Options as Options2, type TDataShape, urlSearchParamsBodySerializer } from './client';
 import { client } from './client.gen';
-import type { deviceCategoriesCreateDeviceCategoryData, deviceCategoriesCreateDeviceCategoryErrors, deviceCategoriesCreateDeviceCategoryResponses, deviceCategoriesDeleteDeviceCategoryData, deviceCategoriesDeleteDeviceCategoryErrors, deviceCategoriesDeleteDeviceCategoryResponses, deviceCategoriesReadDeviceCategoriesData, deviceCategoriesReadDeviceCategoriesErrors, deviceCategoriesReadDeviceCategoriesResponses, deviceCategoriesReadDeviceCategoryData, deviceCategoriesReadDeviceCategoryErrors, deviceCategoriesReadDeviceCategoryResponses, deviceCategoriesUpdateDeviceCategoryData, deviceCategoriesUpdateDeviceCategoryErrors, deviceCategoriesUpdateDeviceCategoryResponses, deviceRecycleBinBatchRestoreRecycledDevicesData, deviceRecycleBinBatchRestoreRecycledDevicesErrors, deviceRecycleBinBatchRestoreRecycledDevicesResponses, deviceRecycleBinCorrectRecycledDeviceReasonData, deviceRecycleBinCorrectRecycledDeviceReasonErrors, deviceRecycleBinCorrectRecycledDeviceReasonResponses, deviceRecycleBinReadRecycleBinData, deviceRecycleBinReadRecycleBinErrors, deviceRecycleBinReadRecycleBinResponses, deviceRecycleBinRestoreRecycledDeviceData, deviceRecycleBinRestoreRecycledDeviceErrors, deviceRecycleBinRestoreRecycledDeviceResponses, deviceRecycleBinUpdateRecycledDeviceRetentionData, deviceRecycleBinUpdateRecycledDeviceRetentionErrors, deviceRecycleBinUpdateRecycledDeviceRetentionResponses, devicesBatchDeleteDevicesData, devicesBatchDeleteDevicesErrors, devicesBatchDeleteDevicesResponses, devicesCreateDeviceData, devicesCreateDeviceErrors, devicesCreateDeviceResponses, devicesDeleteDeviceData, devicesDeleteDeviceErrors, devicesDeleteDeviceResponses, devicesReadDeviceData, devicesReadDeviceErrors, devicesReadDeviceResponses, devicesReadDevicesData, devicesReadDevicesErrors, devicesReadDevicesResponses, devicesTransitionStatusData, devicesTransitionStatusErrors, devicesTransitionStatusResponses, devicesUpdateDeviceData, devicesUpdateDeviceErrors, devicesUpdateDeviceResponses, itemsCreateItemData, itemsCreateItemErrors, itemsCreateItemResponses, itemsDeleteItemData, itemsDeleteItemErrors, itemsDeleteItemResponses, itemsReadItemData, itemsReadItemErrors, itemsReadItemResponses, itemsReadItemsData, itemsReadItemsErrors, itemsReadItemsResponses, itemsUpdateItemData, itemsUpdateItemErrors, itemsUpdateItemResponses, loginLoginAccessTokenData, loginLoginAccessTokenErrors, loginLoginAccessTokenResponses, loginRecoverPasswordData, loginRecoverPasswordErrors, loginRecoverPasswordHtmlContentData, loginRecoverPasswordHtmlContentErrors, loginRecoverPasswordHtmlContentResponses, loginRecoverPasswordResponses, loginResetPasswordData, loginResetPasswordErrors, loginResetPasswordResponses, loginTestTokenData, loginTestTokenResponses, privateCreateUserData, privateCreateUserErrors, privateCreateUserResponses, usersCreateUserData, usersCreateUserErrors, usersCreateUserResponses, usersDeleteUserData, usersDeleteUserErrors, usersDeleteUserMeData, usersDeleteUserMeResponses, usersDeleteUserResponses, usersReadUserByIdData, usersReadUserByIdErrors, usersReadUserByIdResponses, usersReadUserMeData, usersReadUserMeResponses, usersReadUsersData, usersReadUsersErrors, usersReadUsersResponses, usersRegisterUserData, usersRegisterUserErrors, usersRegisterUserResponses, usersUpdatePasswordMeData, usersUpdatePasswordMeErrors, usersUpdatePasswordMeResponses, usersUpdateUserData, usersUpdateUserErrors, usersUpdateUserMeData, usersUpdateUserMeErrors, usersUpdateUserMeResponses, usersUpdateUserResponses, utilsHealthCheckData, utilsHealthCheckResponses, utilsTestEmailData, utilsTestEmailErrors, utilsTestEmailResponses } from './types.gen';
+import type { deviceCategoriesCreateDeviceCategoryData, deviceCategoriesCreateDeviceCategoryErrors, deviceCategoriesCreateDeviceCategoryResponses, deviceCategoriesDeleteDeviceCategoryData, deviceCategoriesDeleteDeviceCategoryErrors, deviceCategoriesDeleteDeviceCategoryResponses, deviceCategoriesReadDeviceCategoriesData, deviceCategoriesReadDeviceCategoriesErrors, deviceCategoriesReadDeviceCategoriesResponses, deviceCategoriesReadDeviceCategoryData, deviceCategoriesReadDeviceCategoryErrors, deviceCategoriesReadDeviceCategoryResponses, deviceCategoriesUpdateDeviceCategoryData, deviceCategoriesUpdateDeviceCategoryErrors, deviceCategoriesUpdateDeviceCategoryResponses, deviceHistoryReadDeviceHistoryData, deviceHistoryReadDeviceHistoryDetailData, deviceHistoryReadDeviceHistoryDetailErrors, deviceHistoryReadDeviceHistoryDetailResponses, deviceHistoryReadDeviceHistoryErrors, deviceHistoryReadDeviceHistoryResponses, deviceRecycleBinBatchRestoreRecycledDevicesData, deviceRecycleBinBatchRestoreRecycledDevicesErrors, deviceRecycleBinBatchRestoreRecycledDevicesResponses, deviceRecycleBinCorrectRecycledDeviceReasonData, deviceRecycleBinCorrectRecycledDeviceReasonErrors, deviceRecycleBinCorrectRecycledDeviceReasonResponses, deviceRecycleBinReadRecycleBinData, deviceRecycleBinReadRecycleBinErrors, deviceRecycleBinReadRecycleBinResponses, deviceRecycleBinRestoreRecycledDeviceData, deviceRecycleBinRestoreRecycledDeviceErrors, deviceRecycleBinRestoreRecycledDeviceResponses, deviceRecycleBinUpdateRecycledDeviceRetentionData, deviceRecycleBinUpdateRecycledDeviceRetentionErrors, deviceRecycleBinUpdateRecycledDeviceRetentionResponses, devicesBatchDeleteDevicesData, devicesBatchDeleteDevicesErrors, devicesBatchDeleteDevicesResponses, devicesCreateDeviceData, devicesCreateDeviceErrors, devicesCreateDeviceResponses, devicesDeleteDeviceData, devicesDeleteDeviceErrors, devicesDeleteDeviceResponses, devicesReadDeviceData, devicesReadDeviceErrors, devicesReadDeviceResponses, devicesReadDevicesData, devicesReadDevicesErrors, devicesReadDevicesResponses, devicesTransitionStatusData, devicesTransitionStatusErrors, devicesTransitionStatusResponses, devicesUpdateDeviceData, devicesUpdateDeviceErrors, devicesUpdateDeviceResponses, itemsCreateItemData, itemsCreateItemErrors, itemsCreateItemResponses, itemsDeleteItemData, itemsDeleteItemErrors, itemsDeleteItemResponses, itemsReadItemData, itemsReadItemErrors, itemsReadItemResponses, itemsReadItemsData, itemsReadItemsErrors, itemsReadItemsResponses, itemsUpdateItemData, itemsUpdateItemErrors, itemsUpdateItemResponses, loginLoginAccessTokenData, loginLoginAccessTokenErrors, loginLoginAccessTokenResponses, loginRecoverPasswordData, loginRecoverPasswordErrors, loginRecoverPasswordHtmlContentData, loginRecoverPasswordHtmlContentErrors, loginRecoverPasswordHtmlContentResponses, loginRecoverPasswordResponses, loginResetPasswordData, loginResetPasswordErrors, loginResetPasswordResponses, loginTestTokenData, loginTestTokenResponses, privateCreateUserData, privateCreateUserErrors, privateCreateUserResponses, usersCreateUserData, usersCreateUserErrors, usersCreateUserResponses, usersDeleteUserData, usersDeleteUserErrors, usersDeleteUserMeData, usersDeleteUserMeResponses, usersDeleteUserResponses, usersReadUserByIdData, usersReadUserByIdErrors, usersReadUserByIdResponses, usersReadUserMeData, usersReadUserMeResponses, usersReadUsersData, usersReadUsersErrors, usersReadUsersResponses, usersRegisterUserData, usersRegisterUserErrors, usersRegisterUserResponses, usersUpdatePasswordMeData, usersUpdatePasswordMeErrors, usersUpdatePasswordMeResponses, usersUpdateUserData, usersUpdateUserErrors, usersUpdateUserMeData, usersUpdateUserMeErrors, usersUpdateUserMeResponses, usersUpdateUserResponses, utilsHealthCheckData, utilsHealthCheckResponses, utilsTestEmailData, utilsTestEmailErrors, utilsTestEmailResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -36,7 +36,7 @@ export class LoginService {
             }
         });
     }
-
+    
     /**
      * Test Token
      *
@@ -50,7 +50,7 @@ export class LoginService {
             ...options
         });
     }
-
+    
     /**
      * Recover Password
      *
@@ -63,7 +63,7 @@ export class LoginService {
             ...options
         });
     }
-
+    
     /**
      * Reset Password
      *
@@ -80,7 +80,7 @@ export class LoginService {
             }
         });
     }
-
+    
     /**
      * Recover Password Html Content
      *
@@ -110,7 +110,7 @@ export class UsersService {
             ...options
         });
     }
-
+    
     /**
      * Create User
      *
@@ -128,7 +128,7 @@ export class UsersService {
             }
         });
     }
-
+    
     /**
      * Delete User Me
      *
@@ -142,7 +142,7 @@ export class UsersService {
             ...options
         });
     }
-
+    
     /**
      * Read User Me
      *
@@ -156,7 +156,7 @@ export class UsersService {
             ...options
         });
     }
-
+    
     /**
      * Update User Me
      *
@@ -174,7 +174,7 @@ export class UsersService {
             }
         });
     }
-
+    
     /**
      * Update Password Me
      *
@@ -192,7 +192,7 @@ export class UsersService {
             }
         });
     }
-
+    
     /**
      * Register User
      *
@@ -209,7 +209,7 @@ export class UsersService {
             }
         });
     }
-
+    
     /**
      * Delete User
      *
@@ -223,7 +223,7 @@ export class UsersService {
             ...options
         });
     }
-
+    
     /**
      * Read User By Id
      *
@@ -237,7 +237,7 @@ export class UsersService {
             ...options
         });
     }
-
+    
     /**
      * Update User
      *
@@ -271,7 +271,7 @@ export class UtilsService {
             ...options
         });
     }
-
+    
     /**
      * Health Check
      */
@@ -298,7 +298,7 @@ export class ItemsService {
             ...options
         });
     }
-
+    
     /**
      * Create Item
      *
@@ -316,7 +316,7 @@ export class ItemsService {
             }
         });
     }
-
+    
     /**
      * Delete Item
      *
@@ -330,7 +330,7 @@ export class ItemsService {
             ...options
         });
     }
-
+    
     /**
      * Read Item
      *
@@ -344,7 +344,7 @@ export class ItemsService {
             ...options
         });
     }
-
+    
     /**
      * Update Item
      *
@@ -376,7 +376,7 @@ export class DevicesService {
             ...options
         });
     }
-
+    
     /**
      * Create Device
      */
@@ -392,7 +392,7 @@ export class DevicesService {
             }
         });
     }
-
+    
     /**
      * Batch Delete Devices
      */
@@ -408,7 +408,7 @@ export class DevicesService {
             }
         });
     }
-
+    
     /**
      * Delete Device
      */
@@ -424,7 +424,7 @@ export class DevicesService {
             }
         });
     }
-
+    
     /**
      * Read Device
      */
@@ -436,7 +436,7 @@ export class DevicesService {
             ...options
         });
     }
-
+    
     /**
      * Update Device
      */
@@ -452,7 +452,7 @@ export class DevicesService {
             }
         });
     }
-
+    
     /**
      * Transition Status
      */
@@ -470,6 +470,32 @@ export class DevicesService {
     }
 }
 
+export class DeviceHistoryService {
+    /**
+     * Read Device History
+     */
+    public static historyReadDeviceHistory<ThrowOnError extends boolean = true>(options: Options<deviceHistoryReadDeviceHistoryData, ThrowOnError>) {
+        return (options.client ?? client).get<deviceHistoryReadDeviceHistoryResponses, deviceHistoryReadDeviceHistoryErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/devices/{device_id}/history',
+            ...options
+        });
+    }
+    
+    /**
+     * Read Device History Detail
+     */
+    public static historyReadDeviceHistoryDetail<ThrowOnError extends boolean = true>(options: Options<deviceHistoryReadDeviceHistoryDetailData, ThrowOnError>) {
+        return (options.client ?? client).get<deviceHistoryReadDeviceHistoryDetailResponses, deviceHistoryReadDeviceHistoryDetailErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/devices/{device_id}/history/{entry_id}',
+            ...options
+        });
+    }
+}
+
 export class DeviceCategoriesService {
     /**
      * Read Device Categories
@@ -482,7 +508,7 @@ export class DeviceCategoriesService {
             ...options
         });
     }
-
+    
     /**
      * Create Device Category
      */
@@ -498,7 +524,7 @@ export class DeviceCategoriesService {
             }
         });
     }
-
+    
     /**
      * Delete Device Category
      */
@@ -510,7 +536,7 @@ export class DeviceCategoriesService {
             ...options
         });
     }
-
+    
     /**
      * Read Device Category
      */
@@ -522,7 +548,7 @@ export class DeviceCategoriesService {
             ...options
         });
     }
-
+    
     /**
      * Update Device Category
      */
@@ -552,7 +578,7 @@ export class DeviceRecycleBinService {
             ...options
         });
     }
-
+    
     /**
      * Batch Restore Recycled Devices
      */
@@ -568,7 +594,7 @@ export class DeviceRecycleBinService {
             }
         });
     }
-
+    
     /**
      * Restore Recycled Device
      */
@@ -584,7 +610,7 @@ export class DeviceRecycleBinService {
             }
         });
     }
-
+    
     /**
      * Update Recycled Device Retention
      */
@@ -600,7 +626,7 @@ export class DeviceRecycleBinService {
             }
         });
     }
-
+    
     /**
      * Correct Recycled Device Reason
      */

@@ -8,6 +8,7 @@ import type { ColumnDef } from "@tanstack/react-table"
 import {
   ArchiveRestore,
   EllipsisVertical,
+  History,
   SlidersHorizontal,
 } from "lucide-react"
 import { useMemo, useRef, useState } from "react"
@@ -52,6 +53,7 @@ import {
 } from "@/components/ui/select"
 import useCustomToast from "@/hooks/useCustomToast"
 import { handleError } from "@/utils"
+import { DeviceHistorySheet } from "./DeviceHistorySheet"
 import { newIdempotencyKey, toggleDeviceSelection } from "./deviceLifecycle"
 
 const REASON_LABELS: Record<DeviceDeletionReason, string> = {
@@ -91,6 +93,7 @@ function RecycleBinActions({ item }: RecycleBinActionsProps) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [retentionOpen, setRetentionOpen] = useState(false)
   const [correctionOpen, setCorrectionOpen] = useState(false)
+  const [historyOpen, setHistoryOpen] = useState(false)
   const queryClient = useQueryClient()
   const { showSuccessToast, showErrorToast } = useCustomToast()
   const [retentionExpiry, setRetentionExpiry] = useState(
@@ -312,6 +315,16 @@ function RecycleBinActions({ item }: RecycleBinActionsProps) {
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           <DropdownMenuItem
+            onSelect={(event) => {
+              event.preventDefault()
+              setHistoryOpen(true)
+              setMenuOpen(false)
+            }}
+          >
+            <History />
+            View History
+          </DropdownMenuItem>
+          <DropdownMenuItem
             disabled={restoreMutation.isPending}
             onSelect={(event) => {
               event.preventDefault()
@@ -340,6 +353,12 @@ function RecycleBinActions({ item }: RecycleBinActionsProps) {
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
+      <DeviceHistorySheet
+        deviceId={item.device.id}
+        deviceCode={item.device.device_code}
+        open={historyOpen}
+        onOpenChange={setHistoryOpen}
+      />
     </>
   )
 }

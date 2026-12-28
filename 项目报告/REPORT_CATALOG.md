@@ -3,14 +3,14 @@
 > 生成方式：运行 `python scripts/generate_report_catalog.py`。
 >
 > 收录方式：收录 `项目报告/` 下各分类目录中的全部文件，不按名称、主题或格式筛选。
-> 收录数量：75 份。保留策略：全部保留。
+> 收录数量：76 份。保留策略：全部保留。
 
 ## 分类统计
 
 | 分类 | 数量 | 保留数量 |
 |---|---:|---:|
 | 项目总览与计划 | 8 | 8 |
-| 2026-12 | 29 | 29 |
+| 2026-12 | 30 | 30 |
 | 2026-11 | 38 | 38 |
 
 ## 项目总览与计划
@@ -21,10 +21,10 @@
 | [D01_D60_APPROVAL_GAP_SEAL_2026-12-02.md](<项目总览与计划/D01_D60_APPROVAL_GAP_SEAL_2026-12-02.md>) | 保留 | 4f26494a3cc4 |
 | [GITHUB_MVP_LAUNCH_PLAN_2026-12-14.md](<项目总览与计划/GITHUB_MVP_LAUNCH_PLAN_2026-12-14.md>) | 保留 | 927db669e480 |
 | [GITHUB_MVP_LAUNCH_PLAN_2026-12-17.md](<项目总览与计划/GITHUB_MVP_LAUNCH_PLAN_2026-12-17.md>) | 保留 | 52ae603fc4f9 |
-| [PUBLIC_ROADMAP_2026-12-23.md](<项目总览与计划/PUBLIC_ROADMAP_2026-12-23.md>) | 保留 | 5d85be6eddfc |
+| [PUBLIC_ROADMAP_2026-12-23.md](<项目总览与计划/PUBLIC_ROADMAP_2026-12-23.md>) | 保留 | 654cce3cf834 |
 | [README.md](<项目总览与计划/README.md>) | 保留 | 8a071b66f175 |
 | [工业设备智能运维管理平台_项目总记忆_2026-11-25_更新版.md](<项目总览与计划/工业设备智能运维管理平台_项目总记忆_2026-11-25_更新版.md>) | 保留 | d09d55926ac8 |
-| [项目总览与计划.md](<项目总览与计划/项目总览与计划.md>) | 保留 | a4ca8d5606de |
+| [项目总览与计划.md](<项目总览与计划/项目总览与计划.md>) | 保留 | 4e0fea0d2f00 |
 
 ## 2026-12
 
@@ -43,6 +43,7 @@
 | [DESIGN_BATCH_D172_D191_SUMMARY.md](<2026-12/DESIGN_BATCH_D172_D191_SUMMARY.md>) | 保留 | 1aa754b43fb0 |
 | [DEVICE_HISTORY_SNAPSHOT_DESIGN_2026-12-25.md](<2026-12/DEVICE_HISTORY_SNAPSHOT_DESIGN_2026-12-25.md>) | 保留 | 3bba96f6d476 |
 | [DEVICE_HISTORY_SNAPSHOT_DESIGN_INTAKE_2026-12-25.md](<2026-12/DEVICE_HISTORY_SNAPSHOT_DESIGN_INTAKE_2026-12-25.md>) | 保留 | 12334f760394 |
+| [DEVICE_HISTORY_SNAPSHOT_IMPLEMENTATION_REPORT_2026-12-25.md](<2026-12/DEVICE_HISTORY_SNAPSHOT_IMPLEMENTATION_REPORT_2026-12-25.md>) | 保留 | 9cf241f8bbd7 |
 | [DEVICE_LIFECYCLE_CORE_ACCEPTANCE_2026-12-07.md](<2026-12/DEVICE_LIFECYCLE_CORE_ACCEPTANCE_2026-12-07.md>) | 保留 | 00c41ac26689 |
 | [DEVICE_LIFECYCLE_CORE_IMPLEMENTATION_PLAN_2026-12-07.md](<2026-12/DEVICE_LIFECYCLE_CORE_IMPLEMENTATION_PLAN_2026-12-07.md>) | 保留 | 8fc1bb250c3d |
 | [DEVICE_LIFECYCLE_CORE_INDEPENDENT_REVIEW_2026-12-08.md](<2026-12/DEVICE_LIFECYCLE_CORE_INDEPENDENT_REVIEW_2026-12-08.md>) | 保留 | 4ea18afadc64 |

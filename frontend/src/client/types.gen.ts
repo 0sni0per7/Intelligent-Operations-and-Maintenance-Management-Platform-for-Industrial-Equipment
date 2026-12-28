@@ -323,6 +323,262 @@ export type DeviceDeletionReasonCorrectionRequest = {
 };
 
 /**
+ * DeviceHistoryActorPublic
+ */
+export type DeviceHistoryActorPublic = {
+    actor_type: DeviceHistoryActorType;
+    /**
+     * Actor Id
+     */
+    actor_id: string | null;
+    /**
+     * Display Name
+     */
+    display_name: string;
+};
+
+/**
+ * DeviceHistoryActorType
+ */
+export type DeviceHistoryActorType = 'user' | 'system';
+
+/**
+ * DeviceHistoryChangePublic
+ */
+export type DeviceHistoryChangePublic = {
+    /**
+     * Field Path
+     */
+    field_path: string;
+    /**
+     * Change Type
+     */
+    change_type: string;
+    /**
+     * Before Value
+     */
+    before_value: unknown | null;
+    /**
+     * After Value
+     */
+    after_value: unknown | null;
+    /**
+     * Position
+     */
+    position: number;
+};
+
+/**
+ * DeviceHistoryEntrySummary
+ */
+export type DeviceHistoryEntrySummary = {
+    /**
+     * Entry Id
+     */
+    entry_id: string;
+    /**
+     * Entry Kind
+     */
+    entry_kind: 'revision' | 'evidence';
+    /**
+     * Has Full Snapshot
+     */
+    has_full_snapshot: boolean;
+    /**
+     * Occurred At
+     */
+    occurred_at: string;
+    /**
+     * Operation Type
+     */
+    operation_type: string;
+    /**
+     * Device Version After
+     */
+    device_version_after: number;
+    actor: DeviceHistoryActorPublic;
+    /**
+     * Reason
+     */
+    reason?: string | null;
+    /**
+     * Changed Fields
+     */
+    changed_fields?: Array<string>;
+    /**
+     * Revision Number
+     */
+    revision_number?: number | null;
+    /**
+     * Snapshot Schema Version
+     */
+    snapshot_schema_version?: number | null;
+    /**
+     * Snapshot Sha256
+     */
+    snapshot_sha256?: string | null;
+    evidence_type?: DeviceHistoryEvidenceType | null;
+};
+
+/**
+ * DeviceHistoryEvidenceDetail
+ */
+export type DeviceHistoryEvidenceDetail = {
+    /**
+     * Entry Id
+     */
+    entry_id: string;
+    /**
+     * Entry Kind
+     */
+    entry_kind?: 'evidence';
+    /**
+     * Has Full Snapshot
+     */
+    has_full_snapshot?: false;
+    /**
+     * Occurred At
+     */
+    occurred_at: string;
+    /**
+     * Operation Type
+     */
+    operation_type: string;
+    /**
+     * Device Version After
+     */
+    device_version_after: number;
+    actor: DeviceHistoryActorPublic;
+    /**
+     * Reason
+     */
+    reason?: string | null;
+    /**
+     * Changed Fields
+     */
+    changed_fields?: Array<string>;
+    /**
+     * Revision Number
+     */
+    revision_number?: number | null;
+    /**
+     * Snapshot Schema Version
+     */
+    snapshot_schema_version?: number | null;
+    /**
+     * Snapshot Sha256
+     */
+    snapshot_sha256?: string | null;
+    evidence_type: DeviceHistoryEvidenceType;
+    /**
+     * Evidence
+     */
+    evidence: {
+        [key: string]: unknown;
+    };
+};
+
+/**
+ * DeviceHistoryEvidenceLinkPublic
+ */
+export type DeviceHistoryEvidenceLinkPublic = {
+    evidence_type: DeviceHistoryEvidenceType;
+    /**
+     * Evidence Id
+     */
+    evidence_id: string;
+};
+
+/**
+ * DeviceHistoryEvidenceType
+ */
+export type DeviceHistoryEvidenceType = 'status_event' | 'deletion_event';
+
+/**
+ * DeviceHistoryListPublic
+ */
+export type DeviceHistoryListPublic = {
+    /**
+     * History Schema Version
+     */
+    history_schema_version?: number;
+    /**
+     * Data
+     */
+    data: Array<DeviceHistoryEntrySummary>;
+    /**
+     * Next Cursor
+     */
+    next_cursor?: string | null;
+};
+
+/**
+ * DeviceHistoryRevisionDetail
+ */
+export type DeviceHistoryRevisionDetail = {
+    /**
+     * Entry Id
+     */
+    entry_id: string;
+    /**
+     * Entry Kind
+     */
+    entry_kind?: 'revision';
+    /**
+     * Has Full Snapshot
+     */
+    has_full_snapshot?: true;
+    /**
+     * Occurred At
+     */
+    occurred_at: string;
+    /**
+     * Operation Type
+     */
+    operation_type: string;
+    /**
+     * Device Version After
+     */
+    device_version_after: number;
+    actor: DeviceHistoryActorPublic;
+    /**
+     * Reason
+     */
+    reason?: string | null;
+    /**
+     * Changed Fields
+     */
+    changed_fields?: Array<string>;
+    /**
+     * Revision Number
+     */
+    revision_number?: number | null;
+    /**
+     * Snapshot Schema Version
+     */
+    snapshot_schema_version?: number | null;
+    /**
+     * Snapshot Sha256
+     */
+    snapshot_sha256?: string | null;
+    evidence_type?: DeviceHistoryEvidenceType | null;
+    /**
+     * Snapshot
+     */
+    snapshot: {
+        [key: string]: unknown;
+    };
+    /**
+     * Changes
+     */
+    changes: Array<DeviceHistoryChangePublic>;
+    /**
+     * Evidence Links
+     */
+    evidence_links: Array<DeviceHistoryEvidenceLinkPublic>;
+};
+
+/**
  * DevicePublic
  */
 export type DevicePublic = {
@@ -1758,6 +2014,121 @@ export type devicesUpdateDeviceResponses = {
 };
 
 export type devicesUpdateDeviceResponse = devicesUpdateDeviceResponses[keyof devicesUpdateDeviceResponses];
+
+export type deviceHistoryReadDeviceHistoryData = {
+    body?: never;
+    path: {
+        /**
+         * Device Id
+         */
+        device_id: string;
+    };
+    query?: {
+        /**
+         * Cursor
+         */
+        cursor?: string | null;
+        /**
+         * Limit
+         */
+        limit?: number;
+        /**
+         * Occurred From
+         */
+        occurred_from?: string | null;
+        /**
+         * Occurred To
+         */
+        occurred_to?: string | null;
+        /**
+         * Changed Field
+         */
+        changed_field?: string | null;
+    };
+    url: '/api/v1/devices/{device_id}/history';
+};
+
+export type deviceHistoryReadDeviceHistoryErrors = {
+    /**
+     * Authentication required
+     */
+    401: unknown;
+    /**
+     * History access is not permitted
+     */
+    403: unknown;
+    /**
+     * Device history not found
+     */
+    404: unknown;
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type deviceHistoryReadDeviceHistoryError = deviceHistoryReadDeviceHistoryErrors[keyof deviceHistoryReadDeviceHistoryErrors];
+
+export type deviceHistoryReadDeviceHistoryResponses = {
+    /**
+     * Successful Response
+     */
+    200: DeviceHistoryListPublic;
+};
+
+export type deviceHistoryReadDeviceHistoryResponse = deviceHistoryReadDeviceHistoryResponses[keyof deviceHistoryReadDeviceHistoryResponses];
+
+export type deviceHistoryReadDeviceHistoryDetailData = {
+    body?: never;
+    path: {
+        /**
+         * Device Id
+         */
+        device_id: string;
+        /**
+         * Entry Id
+         */
+        entry_id: string;
+    };
+    query?: never;
+    url: '/api/v1/devices/{device_id}/history/{entry_id}';
+};
+
+export type deviceHistoryReadDeviceHistoryDetailErrors = {
+    /**
+     * Authentication required
+     */
+    401: unknown;
+    /**
+     * History access is not permitted
+     */
+    403: unknown;
+    /**
+     * Device history entry not found
+     */
+    404: unknown;
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+    /**
+     * Device history snapshot integrity error
+     */
+    500: unknown;
+};
+
+export type deviceHistoryReadDeviceHistoryDetailError = deviceHistoryReadDeviceHistoryDetailErrors[keyof deviceHistoryReadDeviceHistoryDetailErrors];
+
+export type deviceHistoryReadDeviceHistoryDetailResponses = {
+    /**
+     * Response Device-History-Read Device History Detail
+     *
+     * Successful Response
+     */
+    200: DeviceHistoryRevisionDetail | DeviceHistoryEvidenceDetail;
+};
+
+export type deviceHistoryReadDeviceHistoryDetailResponse = deviceHistoryReadDeviceHistoryDetailResponses[keyof deviceHistoryReadDeviceHistoryDetailResponses];
 
 export type deviceCategoriesReadDeviceCategoriesData = {
     body?: never;

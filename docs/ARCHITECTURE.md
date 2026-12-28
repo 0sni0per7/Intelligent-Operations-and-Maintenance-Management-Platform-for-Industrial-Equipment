@@ -13,8 +13,10 @@ flowchart TD
     API --> RULES[生命周期规则]
     API --> CMD[生命周期命令]
     API --> READ[查询与回收站]
+    API --> HISTORY[设备历史查询与完整性校验]
     CMD --> DB[(PostgreSQL)]
     READ --> DB
+    HISTORY --> DB
     RULES --> CMD
 ```
 
@@ -28,6 +30,7 @@ API 是应用编程接口，用来让前端提交或读取数据。前端不直�
 | API 客户端 | 根据 OpenAPI 生成请求与响应类型 | `frontend/src/client/` |
 | FastAPI 路由 | 接收请求、认证、权限检查、错误映射和响应返回 | `backend/app/api/` |
 | 设备生命周期应用层 | 状态矩阵、命令、查询、请求契约和领域错误 | `backend/app/device_lifecycle/` |
+| 设备历史模块 | 不可变快照、字段差异、证据关联、游标查询与摘要验证 | `backend/app/device_history/` |
 | 数据模型与查询 | 用户、设备分类、设备、事件和数据库操作 | `backend/app/models.py`、`backend/app/crud.py` |
 | 数据库迁移 | 按版本创建和更新数据库结构 | `backend/app/alembic/` |
 | PostgreSQL | 持久化用户、设备、分类和追加事件 | Docker 数据库容器 |
@@ -52,9 +55,10 @@ API 是应用编程接口，用来让前端提交或读取数据。前端不直�
 - `DeviceStatusEvent` 追加记录已经发生的状态转换；
 - `DeviceDeletionCycle` 表示删除和恢复周期；
 - `DeviceDeletionEvent` 追加记录删除周期事件。
+- `DeviceHistoryRevision`、`DeviceHistoryChange` 和 `DeviceHistoryEvidenceLink` 保存统一历史修订、差异和领域证据关联。
 
-状态事件和删除事件用于保留发生过的操作轨迹，不把它们当作设备历史快照功能。完整的设备历史查询与快照仍在后续路线图中。
+状态事件和删除事件保留详细领域语义；统一历史修订提供完整快照、字段差异和稳定摘要。旧事件缺少完整快照时只作为证据展示。
 
 ## 5. 当前边界
 
-当前架构只实现设备生命周期核心。归档、审批、可靠 Outbox、WORM、物理硬删除、AI/RAG 和生产部署没有在这个运行结构中实现。
+当前默认分支包含设备生命周期核心和 M7 设备历史快照。归档、审批、可靠 Outbox、WORM、硬删除后的永久档案、物理硬删除、AI/RAG 和生产部署没有在这个运行结构中实现。
