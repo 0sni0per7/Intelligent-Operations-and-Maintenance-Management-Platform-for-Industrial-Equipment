@@ -110,10 +110,15 @@ def read_device(
 def create_device(
     *,
     session: SessionDep,
+    current_user: CurrentUser,
     device_in: DeviceCreate,
 ) -> Any:
     try:
-        return crud.create_device(session=session, device_in=device_in)
+        return crud.create_device(
+            session=session,
+            device_in=device_in,
+            actor=current_user,
+        )
     except DeviceCRUDError as exc:
         raise_device_crud_error(exc)
 
@@ -131,6 +136,7 @@ def create_device(
 def update_device(
     *,
     session: SessionDep,
+    current_user: CurrentUser,
     device_id: uuid.UUID,
     device_in: DeviceUpdate,
 ) -> Any:
@@ -143,12 +149,16 @@ def update_device(
             session=session,
             db_device=device,
             device_in=device_in,
+            actor=current_user,
         )
     except DeviceLifecycleError as exc:
         session.rollback()
         raise_device_lifecycle_error(exc)
     except DeviceCRUDError as exc:
         raise_device_crud_error(exc)
+    except Exception:
+        session.rollback()
+        raise
 
 
 @router.delete(
@@ -180,3 +190,6 @@ def delete_device(
     except DeviceLifecycleError as exc:
         session.rollback()
         raise_device_lifecycle_error(exc)
+    except Exception:
+        session.rollback()
+        raise

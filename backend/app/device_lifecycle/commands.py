@@ -6,6 +6,11 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlmodel import Session, col, select
 
 from app.core.config import settings
+from app.device_history.commands import HistoryActor, append_device_history_revision
+from app.device_history.models import (
+    DeviceHistoryEvidenceType,
+    DeviceHistoryOperationType,
+)
 from app.device_lifecycle.errors import (
     ActiveDeletionCycleExists,
     DeletionCycleNotFound,
@@ -205,23 +210,32 @@ def soft_delete_device(
     version_before = device.version
     session.add(cycle)
     session.flush()
-    session.add(
-        DeviceDeletionEvent(
-            deletion_cycle_id=cycle.id,
-            device_id=device.id,
-            device_version_before=version_before,
-            event_type=DeviceDeletionEventType.DELETED.value,
-            new_reason_code=command.reason_code.value,
-            new_retention_expires_at=cycle.retention_expires_at,
-            note=reason_note,
-            actor_id=actor.id,
-            actor_snapshot=_actor_snapshot(actor),
-            created_at=deleted_at,
-            idempotency_key=command.idempotency_key,
-        )
+    deletion_event = DeviceDeletionEvent(
+        deletion_cycle_id=cycle.id,
+        device_id=device.id,
+        device_version_before=version_before,
+        event_type=DeviceDeletionEventType.DELETED.value,
+        new_reason_code=command.reason_code.value,
+        new_retention_expires_at=cycle.retention_expires_at,
+        note=reason_note,
+        actor_id=actor.id,
+        actor_snapshot=_actor_snapshot(actor),
+        created_at=deleted_at,
+        idempotency_key=command.idempotency_key,
     )
+    session.add(deletion_event)
     device.version += 1
     session.add(device)
+    append_device_history_revision(
+        session=session,
+        device=device,
+        operation_type=DeviceHistoryOperationType.DEVICE_SOFT_DELETED,
+        actor=HistoryActor.from_user(actor),
+        occurred_at=deleted_at,
+        reason=reason_note or command.reason_code.value,
+        evidence_type=DeviceHistoryEvidenceType.DELETION_EVENT,
+        evidence_id=deletion_event.id,
+    )
     session.flush()
     return DeviceDeletionCommandResult(device=device, deletion_cycle=cycle)
 
@@ -270,21 +284,29 @@ def restore_device(
     device.version += 1
     session.add(cycle)
     session.add(device)
-    session.add(
-        DeviceDeletionEvent(
-            deletion_cycle_id=cycle.id,
-            device_id=device.id,
-            device_version_before=version_before,
-            event_type=DeviceDeletionEventType.RESTORED.value,
-            previous_reason_code=cycle.reason_code,
-            new_reason_code=cycle.reason_code,
-            previous_retention_expires_at=cycle.retention_expires_at,
-            new_retention_expires_at=cycle.retention_expires_at,
-            actor_id=actor.id,
-            actor_snapshot=_actor_snapshot(actor),
-            created_at=restored_at,
-            idempotency_key=command.idempotency_key,
-        )
+    deletion_event = DeviceDeletionEvent(
+        deletion_cycle_id=cycle.id,
+        device_id=device.id,
+        device_version_before=version_before,
+        event_type=DeviceDeletionEventType.RESTORED.value,
+        previous_reason_code=cycle.reason_code,
+        new_reason_code=cycle.reason_code,
+        previous_retention_expires_at=cycle.retention_expires_at,
+        new_retention_expires_at=cycle.retention_expires_at,
+        actor_id=actor.id,
+        actor_snapshot=_actor_snapshot(actor),
+        created_at=restored_at,
+        idempotency_key=command.idempotency_key,
+    )
+    session.add(deletion_event)
+    append_device_history_revision(
+        session=session,
+        device=device,
+        operation_type=DeviceHistoryOperationType.DEVICE_RESTORED,
+        actor=HistoryActor.from_user(actor),
+        occurred_at=restored_at,
+        evidence_type=DeviceHistoryEvidenceType.DELETION_EVENT,
+        evidence_id=deletion_event.id,
     )
     session.flush()
     return device
@@ -343,22 +365,31 @@ def adjust_deletion_retention(
     device.version += 1
     session.add(cycle)
     session.add(device)
-    session.add(
-        DeviceDeletionEvent(
-            deletion_cycle_id=cycle.id,
-            device_id=device.id,
-            device_version_before=version_before,
-            event_type=DeviceDeletionEventType.RETENTION_ADJUSTED.value,
-            previous_reason_code=cycle.reason_code,
-            new_reason_code=cycle.reason_code,
-            previous_retention_expires_at=previous_expiry,
-            new_retention_expires_at=command.retention_expires_at,
-            note=command.change_reason,
-            actor_id=actor.id,
-            actor_snapshot=_actor_snapshot(actor),
-            created_at=current_time,
-            idempotency_key=command.idempotency_key,
-        )
+    deletion_event = DeviceDeletionEvent(
+        deletion_cycle_id=cycle.id,
+        device_id=device.id,
+        device_version_before=version_before,
+        event_type=DeviceDeletionEventType.RETENTION_ADJUSTED.value,
+        previous_reason_code=cycle.reason_code,
+        new_reason_code=cycle.reason_code,
+        previous_retention_expires_at=previous_expiry,
+        new_retention_expires_at=command.retention_expires_at,
+        note=command.change_reason,
+        actor_id=actor.id,
+        actor_snapshot=_actor_snapshot(actor),
+        created_at=current_time,
+        idempotency_key=command.idempotency_key,
+    )
+    session.add(deletion_event)
+    append_device_history_revision(
+        session=session,
+        device=device,
+        operation_type=DeviceHistoryOperationType.DELETION_RETENTION_ADJUSTED,
+        actor=HistoryActor.from_user(actor),
+        occurred_at=current_time,
+        reason=command.change_reason,
+        evidence_type=DeviceHistoryEvidenceType.DELETION_EVENT,
+        evidence_id=deletion_event.id,
     )
     session.flush()
     return DeviceDeletionCommandResult(device=device, deletion_cycle=cycle)
@@ -413,22 +444,32 @@ def correct_deletion_reason(
     device.version += 1
     session.add(cycle)
     session.add(device)
-    session.add(
-        DeviceDeletionEvent(
-            deletion_cycle_id=cycle.id,
-            device_id=device.id,
-            device_version_before=version_before,
-            event_type=DeviceDeletionEventType.REASON_CORRECTED.value,
-            previous_reason_code=previous_reason,
-            new_reason_code=command.corrected_reason_code.value,
-            previous_retention_expires_at=cycle.retention_expires_at,
-            new_retention_expires_at=cycle.retention_expires_at,
-            note=command.correction_note,
-            actor_id=actor.id,
-            actor_snapshot=_actor_snapshot(actor),
-            created_at=now or _now(),
-            idempotency_key=command.idempotency_key,
-        )
+    corrected_at = now or _now()
+    deletion_event = DeviceDeletionEvent(
+        deletion_cycle_id=cycle.id,
+        device_id=device.id,
+        device_version_before=version_before,
+        event_type=DeviceDeletionEventType.REASON_CORRECTED.value,
+        previous_reason_code=previous_reason,
+        new_reason_code=command.corrected_reason_code.value,
+        previous_retention_expires_at=cycle.retention_expires_at,
+        new_retention_expires_at=cycle.retention_expires_at,
+        note=command.correction_note,
+        actor_id=actor.id,
+        actor_snapshot=_actor_snapshot(actor),
+        created_at=corrected_at,
+        idempotency_key=command.idempotency_key,
+    )
+    session.add(deletion_event)
+    append_device_history_revision(
+        session=session,
+        device=device,
+        operation_type=DeviceHistoryOperationType.DELETION_REASON_CORRECTED,
+        actor=HistoryActor.from_user(actor),
+        occurred_at=corrected_at,
+        reason=command.correction_note,
+        evidence_type=DeviceHistoryEvidenceType.DELETION_EVENT,
+        evidence_id=deletion_event.id,
     )
     session.flush()
     return DeviceDeletionCommandResult(device=device, deletion_cycle=cycle)
@@ -504,19 +545,28 @@ def transition_device_status(
     device.status = command.target_status
     device.version += 1
     session.add(device)
-    session.add(
-        DeviceStatusEvent(
-            device_id=device.id,
-            from_status=current_status.value,
-            to_status=command.target_status.value,
-            reason=reason,
-            actor_id=actor.id,
-            actor_snapshot=_actor_snapshot(actor),
-            version_before=version_before,
-            version_after=device.version,
-            occurred_at=occurred_at,
-            idempotency_key=command.idempotency_key,
-        )
+    status_event = DeviceStatusEvent(
+        device_id=device.id,
+        from_status=current_status.value,
+        to_status=command.target_status.value,
+        reason=reason,
+        actor_id=actor.id,
+        actor_snapshot=_actor_snapshot(actor),
+        version_before=version_before,
+        version_after=device.version,
+        occurred_at=occurred_at,
+        idempotency_key=command.idempotency_key,
+    )
+    session.add(status_event)
+    append_device_history_revision(
+        session=session,
+        device=device,
+        operation_type=DeviceHistoryOperationType.STATUS_CHANGED,
+        actor=HistoryActor.from_user(actor),
+        occurred_at=occurred_at,
+        reason=reason,
+        evidence_type=DeviceHistoryEvidenceType.STATUS_EVENT,
+        evidence_id=status_event.id,
     )
     session.flush()
     return device
